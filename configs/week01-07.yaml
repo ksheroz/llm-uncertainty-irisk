@@ -1,0 +1,30 @@
+# Experiment configuration: Weeks 1-7
+# UQ in LLMs, iRisk Lab, Fall 2026
+
+model:
+  name: gemma3:4b
+  provider: ollama
+  endpoint: http://localhost:11434/api/generate
+  diverse_variant: gemma3-diverse  # custom Modelfile with temperature 1.5 baked in
+
+generation:
+  n_samples: 10
+  temperature: 1.5  # via custom Modelfile, not API param (Gemma ignores API temp)
+  max_tokens: 150
+
+nli:
+  model: cross-encoder/nli-deberta-v3-base
+  entailment_threshold: 0.5  # bidirectional entailment
+  batch_size: 32
+
+sample_efficiency:  # Week 4
+  n_values: [3, 4, 5, 6, 7, 8, 9, 10]
+  n_trials_per_n: 10
+
+prompting:  # Week 5
+  strategies: [direct, chain_of_thought, self_verify]
+
+paraphrase_sensitivity:  # Week 7
+  n_paraphrases: 5  # 1 original + 4 rephrasings
+  paraphrase_method: rule_based  # or llm_based
+  stability_metrics: [std, cv, range]
